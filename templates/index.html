@@ -1,0 +1,33 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>{% block title %}Recipe Book{% endblock %}</title>
+        <link rel="stylesheet" href="{% static "app.css" %}">
+        {% block css_styles %}{% endblock %}
+    </head>
+    <body>
+        <header class="navbar">
+          <div class="container navbar__inner">
+            <a href="/" class="navbar__brand">The Recipe Book</a>
+
+            <nav class="navbar__links">
+              <a href="/" class="{% block home_is_active %}{% endblock %}">Home</a>
+              <a href="/about/" class="{% block about_is_active %}{% endblock %}">About</a>
+            </nav>
+          </div>
+        </header>
+        {% block body %}
+        {% endblock %}
+        <footer class="footer">
+            <div class="container">
+              <p>&copy; 2026 The Recipe Book. Crafted with ❤️ by Mo’men Hussein.</p>
+            </div>
+        </footer>
+    </body>
+</html>

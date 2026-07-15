@@ -1,0 +1,50 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}
+    {{ recipe.title}}
+{% endblock %}
+
+{% block body %}
+     <section class="section">
+        <div class="container">
+          <div class="recipe-hero">
+            <img src="{% static "recipe/images/"|add:recipe.image %}" alt="{{ recipe.title }}" class="recipe-hero__image">
+
+            <div class="stack">
+              <span class="card__category">{{ recipe.category }}</span>
+              <h1>{{ recipe.title }}</h1>
+              <p class="lede">{{ recipe.description }}</p>
+              <div class="card__meta">
+                <span>{{ recipe.time }}</span>
+                <span>{{ recipe.servings }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid ingredient-steps" style="grid-template-columns: 1fr 2fr; gap: 2.5rem;">
+
+          <div>
+            <h2>Ingredients</h2>
+            <ul class="ingredient-list">
+                {% for ingredient in recipe.ingredients %}
+                    <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+          </div>
+
+          <div>
+            <h2>Steps</h2>
+            <ol class="step-list">
+              {% for step in recipe.steps %}
+                <li>{{ step }}</li>
+            {% endfor %}
+            </ol>
+          </div>
+
+        </div>
+      </section>
+{% endblock %}

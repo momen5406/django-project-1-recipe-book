@@ -1,0 +1,65 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}
+    Recipe Book - About
+{% endblock %}
+
+{% block about_is_active %}active{% endblock %}
+
+{% block body %}
+     <section class="section">
+    <div class="container">
+      <span class="eyebrow">Behind the recipes</span>
+      <h1>About this kitchen log</h1>
+      <p class="lede">This started as a notebook full of splattered pages and half-remembered measurements — now it's a place to keep the recipes we actually cook, written the way we'd explain them to a friend.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="recipe-hero">
+        <img src="{% static "recipe/images/kitchen.jpg" %}" alt="A home kitchen with fresh ingredients on the counter" class="recipe-hero__image">
+
+        <div class="stack">
+          <h2>Why this site exists</h2>
+          <p>Most recipe sites bury the method under a life story. This one skips straight to what matters: ingredients, steps, and how long it'll actually take you.</p>
+          <p>Every recipe here has been cooked, tested, and cooked again — nothing goes up unless it's earned a spot in regular rotation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What you'll find here</h2>
+      <div class="grid grid-cards" style="margin-top: 1.5rem;">
+
+        <div class="card">
+          <div class="card__body">
+            <span class="card__category">Simple</span>
+            <h3 class="card__title">Everyday ingredients</h3>
+            <p>Nothing here needs a special trip to a specialty store.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <span class="card__category">Clear</span>
+            <h3 class="card__title">Numbered steps</h3>
+            <p>Instructions written the way you'd actually explain them out loud.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <span class="card__category">Honest</span>
+            <h3 class="card__title">Real cook times</h3>
+            <p>No "15 minutes" recipes that secretly take an hour.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+{% endblock %}

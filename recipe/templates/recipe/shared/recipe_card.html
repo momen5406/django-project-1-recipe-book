@@ -1,0 +1,13 @@
+{% load static %}
+
+<a href="{% url "recipe" recipe.id %}" class="card">
+  <img src="{% static "recipe/images/"|add:recipe.image %}" alt="{{ recipe.title }}" class="card__image">
+  <div class="card__body">
+    <span class="card__category">{{ recipe.category }}</span>
+    <h3 class="card__title">{{ recipe.title }}</h3>
+    <div class="card__meta">
+      <span>{{ recipe.time }}</span>
+      <span>{{ recipe.servings }}</span>
+    </div>
+  </div>
+</a>
